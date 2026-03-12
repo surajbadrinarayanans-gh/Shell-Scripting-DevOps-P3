@@ -1,0 +1,115 @@
+#!/bin/bash
+
+# SecureOps CLI
+
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+source "$BASE_DIR/modules/app_manager.sh"
+source "$BASE_DIR/modules/validator.sh"
+source "$BASE_DIR/modules/logger.sh"
+source "$BASE_DIR/modules/password_manager.sh"
+source "$BASE_DIR/modules/deploy_manager.sh"
+source "$BASE_DIR/modules/health_validator.sh"
+source "$BASE_DIR/modules/registry_manager.sh"
+source "$BASE_DIR/modules/log_manager.sh"
+
+COMMAND=$1
+APP_NAME=$2
+VERSION=$3
+
+show_help() {
+
+echo ""
+echo "SecureOps CLI"
+echo "-------------"
+echo ""
+
+echo "Application Management"
+echo "  secureops create-app <app>"
+echo "  secureops delete-app <app>"
+echo "  secureops list-apps"
+
+echo ""
+echo "Secrets Management"
+echo "  secureops generate-password <app>"
+echo "  secureops rotate-password <app>"
+
+echo ""
+echo "Deployment"
+echo "  secureops deploy <app> <version>"
+
+echo ""
+echo "Monitoring"
+echo "  secureops validate <app>"
+echo "  secureops logs <app>"
+echo "  secureops logs <app> tail"
+echo "  secureops logs <app> errors"
+
+echo ""
+echo "Testing"
+echo "  secureops simulate-traffic <app>"
+
+echo ""
+echo "Help"
+echo "  secureops help"
+echo ""
+}
+
+case "$COMMAND" in
+    help)
+
+    	show_help
+    	;;
+
+    create-app)
+
+	validate_app_name $APP_NAME || exit 1
+
+	create_app $APP_NAME
+        ;;
+    
+    deploy)
+        deploy_app $APP_NAME $VERSION
+        ;;
+
+    generate-password)
+    	generate_password $APP_NAME
+    	;;
+    
+    rotate-password)
+	rotate_password $APP_NAME
+        ;;
+    
+    validate)
+        validate_app $APP_NAME
+        ;;
+    
+    logs)
+        MODE=$3
+    	view_logs $APP_NAME $MODE
+    	;;
+
+    list-apps)
+
+    	list_apps
+    	;;
+
+    simulate-traffic)
+
+    	simulate_traffic $APP_NAME
+    	;;
+
+    delete-app)
+
+    	delete_app $APP_NAME
+    	;;
+
+    *)
+        echo "Usage:"
+        echo "secureops create-app <app-name>"
+        echo "secureops deploy <app-name> <version>"
+        echo "secureops rotate-password <app-name>"
+        echo "secureops validate <app-name>"
+        echo "secureops logs <app-name>"
+        ;;
+esac

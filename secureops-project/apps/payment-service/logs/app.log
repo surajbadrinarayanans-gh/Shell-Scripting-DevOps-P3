@@ -1,0 +1,8 @@
+2026-03-12 11:32:49 INFO Application started
+2026-03-12 11:32:50 INFO Request received
+2026-03-12 11:32:51 INFO Processing request
+2026-03-12 11:32:52 INFO Database query executed
+2026-03-12 11:32:53 ERROR Database timeout
+2026-03-12 11:32:54 INFO Retry successful
+2026-03-12 11:32:55 INFO Payment processed
+2026-03-12 11:32:57 INFO Response sent to client
